@@ -1,0 +1,87 @@
+{
+	"servers": {
+		// https://github.com/microsoft/playwright-mcp
+		"playwright": {
+			"command": "npx",
+			"args": [
+				"@playwright/mcp@latest"
+			],
+			"type": "stdio"
+		},
+		// https://angular.dev/ai/mcp
+		"angular-cli": {
+			"command": "npx",
+			"args": [
+				"-y",
+				"@angular/cli",
+				"mcp"
+			],
+			"type": "stdio"
+		},
+		"kafka": {
+			"command": "node",
+			"args": [
+				"C:/projects/.mcp_servers/kafka-mcp-server/dist/index.js"
+			],
+			"env": {
+				"KAFKA_BROKERS": "localhost:9092"
+			},
+			"type": "stdio"
+		},
+		"mongodb": {
+			"command": "node",
+			"args": [
+				"C:/projects/.mcp_servers/mongo-mcp-server/mcp-server.js"
+			],
+			"type": "stdio"
+		},
+		// https://learn.microsoft.com/pt-br/azure/devops/mcp-server/mcp-server-overview?view=azure-devops
+		"ado": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"@azure-devops/mcp",
+				"${input:ado_org}"
+			]
+		},
+		// https://github.com/sooperset/mcp-atlassian
+		// pip install uv
+		// powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+		"mcp-atlassian": {
+			"command": "uvx",
+			"args": [
+				"mcp-atlassian"
+			],
+			"env": {
+				"JIRA_URL": "${input:jira_url}",
+				"JIRA_USERNAME": "${input:jira_username}",
+				"JIRA_API_TOKEN": "${input:jira_api_token}"
+			},
+			"type": "stdio"
+		}
+	},
+	"inputs": [
+		{
+			"id": "ado_org",
+			"type": "promptString",
+			"description": "Azure DevOps organization name  (e.g. 'contoso')"
+		},
+		{
+			"id": "jira_url",
+			"type": "promptString",
+			"description": "Jira URL (e.g. 'https://your-company.atlassian.net')"
+		},
+		{
+			"id": "jira_username",
+			"type": "promptString",
+			"description": "Jira username (e.g. 'your.email@company.com')"
+		},
+		{
+			"id": "jira_api_token",
+			"type": "promptString",
+			"description": "Jira API token (https://id.atlassian.com/manage-profile/security/api-tokens)",
+			"password": true
+		}
+	]
+}
