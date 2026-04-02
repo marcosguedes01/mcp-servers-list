@@ -21,7 +21,7 @@
 		"kafka": {
 			"command": "node",
 			"args": [
-				"C:/projects/.mcp_servers/kafka-mcp-server/dist/index.js"
+				"${input:mcp_servers_path}/kafka-mcp-server/dist/index.js"
 			],
 			"env": {
 				"KAFKA_BROKERS": "localhost:9092"
@@ -31,7 +31,7 @@
 		"mongodb": {
 			"command": "node",
 			"args": [
-				"C:/projects/.mcp_servers/mongo-mcp-server/mcp-server.js"
+				"${input:mcp_servers_path}/mongo-mcp-server/mcp-server.js"
 			],
 			"type": "stdio"
 		},
@@ -63,13 +63,13 @@
 		// https://github.com/hpalma/springinitializr-mcp?tab=readme-ov-file
 		"springinitializr": {
 			"type": "stdio",
-			"command": "C:/projects/.mcp_servers/springinitializr-mcp-windows-x64.exe"
+			"command": "${input:mcp_servers_path}/springinitializr-mcp-windows-x64.exe"
 		},
 		// //https://github.com/arvindand/maven-tools-mcp/blob/main/docs/setup.md (com java na máquina)
 		// "maven-tools": {
 		// 	"type": "stdio",
 		// 	"command": "C:/tools/java/jdk-25.0.2/bin/java",
-    	// 	"args": ["-XX:TieredStopAtLevel=1", "-Dspring.profiles.active=docker,no-context7", "-jar", "C:/projects/.mcp_servers/maven-tools-mcp-2.0.7.jar"]
+		// 	"args": ["-XX:TieredStopAtLevel=1", "-Dspring.profiles.active=docker,no-context7", "-jar", "${input:mcp_servers_path}/maven-tools-mcp-2.0.7.jar"]
 		// },
 		//https://github.com/arvindand/maven-tools-mcp/blob/main/docs/setup.md (via docker / wsl)
 		"maven-tools": {
@@ -102,6 +102,11 @@
 			"type": "promptString",
 			"description": "Jira API token (https://id.atlassian.com/manage-profile/security/api-tokens)",
 			"password": true
+		},
+		{
+			"id": "mcp_servers_path",
+			"type": "promptString",
+			"description": "Caminho base dos MCP servers locais (e.g. 'C:/projects/.mcp_servers')"
 		}
 	]
 }
