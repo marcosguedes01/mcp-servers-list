@@ -59,6 +59,26 @@
 				"JIRA_API_TOKEN": "${input:jira_api_token}"
 			},
 			"type": "stdio"
+		},
+		// https://github.com/hpalma/springinitializr-mcp?tab=readme-ov-file
+		"springinitializr": {
+			"type": "stdio",
+			"command": "C:/projects/.mcp_servers/springinitializr-mcp-windows-x64.exe"
+		},
+		// //https://github.com/arvindand/maven-tools-mcp/blob/main/docs/setup.md (com java na máquina)
+		// "maven-tools": {
+		// 	"type": "stdio",
+		// 	"command": "C:/tools/java/jdk-25.0.2/bin/java",
+    	// 	"args": ["-XX:TieredStopAtLevel=1", "-Dspring.profiles.active=docker,no-context7", "-jar", "C:/projects/.mcp_servers/maven-tools-mcp-2.0.7.jar"]
+		// },
+		//https://github.com/arvindand/maven-tools-mcp/blob/main/docs/setup.md (via docker / wsl)
+		"maven-tools": {
+			"type": "stdio",
+			"command": "wsl",
+			"args": [
+				"docker", "run", "-i", "--rm",
+				"arvindand/maven-tools-mcp:latest"
+			]
 		}
 	},
 	"inputs": [
