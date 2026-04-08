@@ -79,6 +79,10 @@
 				"docker", "run", "-i", "--rm",
 				"arvindand/maven-tools-mcp:latest"
 			]
+		},
+		"figma": {
+			"url": "https://mcp.figma.com/mcp",
+			"type": "http"
 		}
 	},
 	"inputs": [
